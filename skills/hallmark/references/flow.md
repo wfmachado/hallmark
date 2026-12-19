@@ -94,7 +94,7 @@ Two edge cases: the archive has written nothing yet (say so and wait; do not sta
 
 ## Edit-time linting
 
-On Claude Code, `node <skill-dir>/scripts/install-hook.mjs` wires sloplint as a PostToolUse hook that reports Floor findings the moment an artifact is written and stays quiet otherwise; Step 7 still runs.
+On Claude Code, `node <skill-dir>/scripts/install-hook.mjs` wires sloplint as a PostToolUse hook that reports Floor findings the moment an artifact is written and stays quiet otherwise; Step 7 still runs. A hook report is fixed once, in the same edit batch; if the same finding comes back on the next write, leave it for Step 7 instead of rewriting the file again, so the hook and the fix never feed each other.
 
 ## Comp before build (signal 9)
 
