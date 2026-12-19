@@ -45,7 +45,7 @@ Above the Floor, a **Reflex** gate is a default a model falls into, waivable on 
 4. Load the layout, imagery, craft, genre and theme files and `gates.md` § 1 to § 4.
 5. The Picks block, once.
 6. Build: the hero first, then the page; stamp, `tokens.css`, log.
-7. Sweep: `sloplint --render` until clean, the judged gates, the finish review, the material ask.
+7. Sweep: `sloplint --render` within the verification budget, the judged gates, the finish review, the material ask.
 
 **Verbs,** only when the user names Hallmark: `redesign <target>` (a full redesign keeping content and wiring) and `audit <target>` (a report); read [`references/redesign.md`](references/redesign.md) first. Any other change to an existing design is not a Hallmark run: do it as asked, in the project's own system.
 
@@ -141,13 +141,13 @@ A custom run's rows are in `direction.md`. Then one quiet line, skipped in compo
 
 ### 7. Sweep
 
-1. `node <skill-dir>/scripts/sloplint.mjs <files> --genre <genre> --render` (`--scope component` or `--scope app` where it applies; in a framework project, `--url http://localhost:<port>/<route>` with the dev server running). Fix every FAIL and re-run until clean. The render tier writes the screenshots; never drive a browser by hand.
+1. `node <skill-dir>/scripts/sloplint.mjs <files> --genre <genre> --render` (`--scope component` or `--scope app` where it applies; in a framework project, `--url http://localhost:<port>/<route>` with the dev server running). Fix every FAIL in one batch and re-run once to confirm. A FAIL still open after that confirming run is not fixed by looping: record it in the Picks block as `unresolved` with its reason and go on to step 2. The render tier writes the screenshots; never drive a browser by hand. When the page lives in a canvas or artifact viewer rather than a page a browser can load directly (a Claude Design canvas, a `.dc.html` board, an iframe preview), skip `--render`: run the static lint only and record `render: unavailable (canvas)`.
 2. Load [`references/gates.md`](references/gates.md) § 5 and walk the J and R/J gates. Confirm or dismiss every WARN. Fix every open Floor finding; fix or waive every Reflex one; answer every Finish one.
 3. The finish review in fresh context (`gates.md` § 6; the reviewer reads its prompt, you never open `review-*.md`): act on its first word (`recapture`, `rebuild`, `fix`, `ship`) and score the fixes yourself.
 4. Close with the material ask: every slot, its size and what belongs there, then the one piece of material that would most improve the page.
 5. Update the Picks block: any row the build changed, and the last row with the outcome (`Floor 0 FAIL · Reflex 2 (1 waived: 47b) · finish-review: subagent, 3 resolved`). A fabricated pass is itself slop.
 
-Verification is budgeted: one batched inspection, one fix batch, at most one confirming round; each review adds one fix batch and its recapture.
+Verification is budgeted: one batched inspection, one fix batch, at most one confirming round; each review adds one fix batch and its recapture. The budget is a hard stop, not a target: no lint, capture or review step repeats beyond it, whatever an earlier instruction says.
 
 ## Branches
 
